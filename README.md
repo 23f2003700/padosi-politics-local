@@ -1,40 +1,105 @@
-# 🏠 Padosi Politics - Local Development Setup
+# 🏠 Padosi Politics - Society Complaint Management System
 
-A modern society complaint management system built with Flask (Backend) and Vue.js (Frontend).
+A full-stack web application for housing society residents to file, track, and resolve complaints with democratic voting, karma-based reputation, and role-based access control.
 
-**Built by Aaryan (23F2003700) for IIT Madras BS Program**
+**Built by Aaryan (23F2003700) for IIT Madras BS Program - Application Development**
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10+-green.svg)
+![Flask](https://img.shields.io/badge/flask-3.0-red.svg)
 ![Vue](https://img.shields.io/badge/vue-3.4-brightgreen.svg)
 
-## 🌟 Features
+---
 
-- 📝 **Complaint Management** - File, track, and resolve society complaints
-- 🗳️ **Voting System** - Support or oppose complaints anonymously
-- 💬 **Comments** - Discuss issues with society members
-- 🏆 **Karma Points** - Earn points for contributions
-- 📊 **Leaderboard** - Top contributors recognition
-- 🔔 **Notifications** - Real-time updates
-- 👤 **Role-based Access** - Admin, Secretary, Committee, Resident
-- 📱 **Responsive Design** - Works on all devices
+## 📋 Table of Contents
 
-## 📋 Prerequisites
+- [Project Overview](#-project-overview)
+- [Tech Stack](#-tech-stack)
+- [Features](#-features)
+- [Installation](#-installation)
+- [API Documentation](#-api-documentation)
+- [Database Schema](#-database-schema)
+- [Demo Accounts](#-demo-accounts)
+
+---
+
+## 🎯 Project Overview
+
+**Padosi Politics** is a comprehensive society complaint management system designed for housing societies. It enables residents to:
+
+- File complaints about community issues
+- Vote on complaints to prioritize important issues
+- Discuss problems through comments
+- Track complaint resolution status
+- Earn karma points for positive contributions
+
+The application implements **Role-Based Access Control (RBAC)** with four user roles: Admin, Secretary, Committee Member, and Resident.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Purpose |
+|-------|------------|---------|
+| **Backend** | Flask 3.0 | Python web framework |
+| **ORM** | SQLAlchemy | Database abstraction |
+| **Authentication** | Flask-Security-Too | User management & RBAC |
+| **Token Auth** | Flask-JWT-Extended | JWT-based API security |
+| **Database** | SQLite | Relational database |
+| **Frontend** | Vue.js 3.4 | Reactive UI framework |
+| **State Management** | Pinia | Vue state management |
+| **HTTP Client** | Axios | API communication |
+| **Styling** | Tailwind CSS 3.4 | Utility-first CSS |
+| **Build Tool** | Vite 5 | Frontend bundler |
+
+### Optional Components (Configured)
+- **Celery** - Background job processing
+- **Redis** - Message broker for Celery
+
+---
+
+## ✨ Features
+
+### User Authentication
+- ✅ User registration with validation
+- ✅ Secure login with JWT tokens
+- ✅ Password hashing with Werkzeug
+- ✅ Token refresh mechanism
+- ✅ Role-based access control (RBAC)
+
+### Core Functionality
+- ✅ **CRUD Operations** - Create, Read, Update, Delete complaints
+- ✅ **File Upload** - Evidence attachments (images, documents)
+- ✅ **Voting System** - Upvote/downvote complaints
+- ✅ **Comments** - Discussion threads on complaints
+- ✅ **Notifications** - In-app notification system
+- ✅ **Search & Filter** - Find complaints by category, status, priority
+
+### Advanced Features
+- ✅ **Karma Points** - Reputation system for users
+- ✅ **Leaderboard** - Top contributors ranking
+- ✅ **Auto-Escalation** - Complaints escalate after timeout
+- ✅ **Admin Dashboard** - Analytics and user management
+- ✅ **Responsive Design** - Mobile-friendly UI
+
+---
+
+## 🚀 Installation
+
+### Prerequisites
 
 - **Python 3.10+** - [Download](https://www.python.org/downloads/)
 - **Node.js 18+** - [Download](https://nodejs.org/)
 - **Git** - [Download](https://git-scm.com/)
 
-## 🚀 Quick Start
-
-### 1. Clone the Repository
+### Step 1: Clone Repository
 
 ```bash
 git clone https://github.com/23f2003700/padosi-politics-local.git
 cd padosi-politics-local
 ```
 
-### 2. Backend Setup
+### Step 2: Backend Setup
 
 ```bash
 # Navigate to backend
@@ -54,7 +119,7 @@ pip install -r requirements.txt
 
 # Create environment file
 copy .env.example .env   # Windows
-# cp .env.example .env   # macOS/Linux
+cp .env.example .env     # macOS/Linux
 
 # Initialize database with seed data
 python seed_db.py
@@ -63,9 +128,9 @@ python seed_db.py
 python run.py
 ```
 
-Backend will run at: **http://localhost:5000**
+**Backend runs at:** http://localhost:5000
 
-### 3. Frontend Setup (New Terminal)
+### Step 3: Frontend Setup (New Terminal)
 
 ```bash
 # Navigate to frontend
@@ -78,11 +143,290 @@ npm install
 npm run dev
 ```
 
-Frontend will run at: **http://localhost:5173**
+**Frontend runs at:** http://localhost:5173
 
-### 4. Open the App
+### Step 4: Open Application
 
 Visit: **http://localhost:5173**
+
+---
+
+## 📚 API Documentation
+
+### Base URL
+```
+http://localhost:5000/api
+```
+
+### Authentication Endpoints
+
+#### Register User
+```http
+POST /api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "securepassword",
+  "name": "John Doe",
+  "flat_number": "A-101",
+  "society_id": 1
+}
+```
+
+**Response (201 Created):**
+```json
+{
+  "message": "Registration successful",
+  "data": {
+    "user_id": 1,
+    "email": "user@example.com"
+  }
+}
+```
+
+#### Login
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@padosipolitics.com",
+  "password": "password123"
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "data": {
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "user": {
+      "id": 1,
+      "email": "admin@padosipolitics.com",
+      "name": "Admin User",
+      "roles": ["admin"]
+    }
+  }
+}
+```
+
+#### Get Profile (Protected)
+```http
+GET /api/auth/profile
+Authorization: Bearer <access_token>
+```
+
+**Response (200 OK):**
+```json
+{
+  "data": {
+    "id": 1,
+    "email": "admin@padosipolitics.com",
+    "name": "Admin User",
+    "karma_points": 100,
+    "roles": ["admin"]
+  }
+}
+```
+
+---
+
+### Complaints Endpoints
+
+#### List Complaints
+```http
+GET /api/complaints?page=1&per_page=10&status=pending
+Authorization: Bearer <access_token>
+```
+
+**Response (200 OK):**
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "Water leakage in parking",
+      "description": "There is continuous water leakage...",
+      "category": "maintenance",
+      "priority": "high",
+      "status": "pending",
+      "votes_up": 15,
+      "votes_down": 2,
+      "created_at": "2026-03-01T10:30:00Z",
+      "author": {
+        "id": 3,
+        "name": "Resident One"
+      }
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 10,
+    "total": 25,
+    "pages": 3
+  }
+}
+```
+
+#### Create Complaint
+```http
+POST /api/complaints
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "title": "Broken streetlight",
+  "description": "The streetlight near Block A entrance is not working",
+  "category": "electrical",
+  "priority": "medium"
+}
+```
+
+**Response (201 Created):**
+```json
+{
+  "message": "Complaint created successfully",
+  "data": {
+    "id": 26,
+    "title": "Broken streetlight",
+    "status": "pending"
+  }
+}
+```
+
+#### Get Complaint Details
+```http
+GET /api/complaints/1
+Authorization: Bearer <access_token>
+```
+
+#### Update Complaint Status (Admin/Secretary)
+```http
+PATCH /api/complaints/1/status
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "status": "in_progress",
+  "resolution_notes": "Plumber has been assigned"
+}
+```
+
+#### Delete Complaint (Admin only)
+```http
+DELETE /api/complaints/1
+Authorization: Bearer <access_token>
+```
+
+---
+
+### Voting & Comments
+
+#### Vote on Complaint
+```http
+POST /api/complaints/1/vote
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "vote_type": "up"
+}
+```
+
+#### Add Comment
+```http
+POST /api/complaints/1/comments
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "content": "I also noticed this issue yesterday"
+}
+```
+
+#### Get Comments
+```http
+GET /api/complaints/1/comments
+Authorization: Bearer <access_token>
+```
+
+---
+
+### Dashboard & Analytics
+
+#### Get Dashboard Stats (Admin)
+```http
+GET /api/dashboard/stats
+Authorization: Bearer <access_token>
+```
+
+**Response:**
+```json
+{
+  "data": {
+    "total_complaints": 156,
+    "pending": 42,
+    "in_progress": 28,
+    "resolved": 78,
+    "rejected": 8,
+    "total_users": 89
+  }
+}
+```
+
+#### Get Leaderboard
+```http
+GET /api/leaderboard?limit=10
+Authorization: Bearer <access_token>
+```
+
+---
+
+### Error Responses
+
+| Status Code | Description |
+|-------------|-------------|
+| 400 | Bad Request - Invalid input |
+| 401 | Unauthorized - Invalid/missing token |
+| 403 | Forbidden - Insufficient permissions |
+| 404 | Not Found - Resource doesn't exist |
+| 500 | Server Error |
+
+---
+
+## 🗄️ Database Schema
+
+### Entity Relationship Diagram
+
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│    User     │────<│  Complaint  │>────│   Society   │
+└─────────────┘     └─────────────┘     └─────────────┘
+      │                   │
+      │    ┌──────────────┼──────────────┐
+      │    │              │              │
+      ▼    ▼              ▼              ▼
+┌─────────────┐   ┌─────────────┐  ┌─────────────┐
+│    Vote     │   │   Comment   │  │  Evidence   │
+└─────────────┘   └─────────────┘  └─────────────┘
+```
+
+### Key Models
+
+| Model | Description | Key Fields |
+|-------|-------------|------------|
+| **User** | System users | id, email, password_hash, name, karma_points, roles |
+| **Society** | Housing societies | id, name, address, total_flats |
+| **Complaint** | Filed complaints | id, title, description, category, priority, status, user_id |
+| **ComplaintVote** | User votes | id, user_id, complaint_id, vote_type |
+| **ComplaintComment** | Comments | id, content, user_id, complaint_id |
+| **ComplaintEvidence** | Attachments | id, filename, filepath, complaint_id |
+| **Notification** | User notifications | id, user_id, message, is_read |
+| **KarmaLog** | Karma history | id, user_id, points, reason |
+
+---
 
 ## 🔑 Demo Accounts
 
@@ -92,16 +436,19 @@ Visit: **http://localhost:5173**
 | Secretary | secretary@greenvalley.com | password123 |
 | Resident | resident1@greenvalley.com | password123 |
 
+---
+
 ## 📁 Project Structure
 
 ```
 padosi-politics-local/
 ├── backend/
 │   ├── app/
-│   │   ├── models/          # Database models
+│   │   ├── __init__.py      # App factory
+│   │   ├── models/          # SQLAlchemy models
 │   │   ├── routes/          # API endpoints
 │   │   ├── services/        # Business logic
-│   │   └── utils/           # Helper functions
+│   │   └── utils/           # Helpers
 │   ├── config.py            # Configuration
 │   ├── requirements.txt     # Python dependencies
 │   ├── seed_db.py          # Database seeder
@@ -114,136 +461,40 @@ padosi-politics-local/
 │   │   ├── stores/          # Pinia stores
 │   │   ├── services/        # API services
 │   │   └── router/          # Vue Router
-│   ├── package.json         # Node dependencies
-│   └── vite.config.js       # Vite configuration
+│   ├── package.json
+│   └── vite.config.js
 │
 └── README.md
 ```
 
+---
+
 ## 🔧 Configuration
 
 ### Backend (.env)
-
 ```env
 FLASK_ENV=development
-SECRET_KEY=your-secret-key-change-in-production
-JWT_SECRET_KEY=your-jwt-secret-change-in-production
+SECRET_KEY=your-secret-key
+JWT_SECRET_KEY=your-jwt-secret
 DATABASE_URL=sqlite:///padosi.db
+CELERY_ENABLED=false
 ```
 
 ### Frontend (.env.development)
-
 ```env
 VITE_API_URL=/api
 ```
 
-## 📚 API Documentation
+---
 
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
-- `GET /api/auth/profile` - Get current user profile
+## 📜 License
 
-### Complaints
-- `GET /api/complaints` - List all complaints
-- `POST /api/complaints` - Create new complaint
-- `GET /api/complaints/:id` - Get complaint details
-- `PATCH /api/complaints/:id/status` - Update status
-
-### Votes & Comments
-- `POST /api/complaints/:id/vote` - Vote on complaint
-- `POST /api/complaints/:id/comments` - Add comment
-
-### Dashboard
-- `GET /api/dashboard/stats` - Get statistics
-- `GET /api/leaderboard` - Get karma leaderboard
-
-## 🛠️ Development Commands
-
-### Backend
-```bash
-# Run with auto-reload
-python run.py
-
-# Run tests
-pytest
-
-# Database migration (if using Flask-Migrate)
-flask db upgrade
-```
-
-### Frontend
-```bash
-# Development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Lint code
-npm run lint
-```
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**1. Port already in use**
-```bash
-# Kill process on port 5000 (Windows)
-netstat -ano | findstr :5000
-taskkill /PID <PID> /F
-
-# Kill process on port 5173 (Windows)
-netstat -ano | findstr :5173
-taskkill /PID <PID> /F
-```
-
-**2. Module not found (Backend)**
-```bash
-# Make sure venv is activated
-venv\Scripts\activate  # Windows
-source venv/bin/activate  # macOS/Linux
-
-# Reinstall dependencies
-pip install -r requirements.txt
-```
-
-**3. npm install fails**
-```bash
-# Clear npm cache
-npm cache clean --force
-
-# Delete node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-```
-
-**4. CORS errors**
-- Make sure backend is running on port 5000
-- Check Vite proxy config in `vite.config.js`
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🙏 Acknowledgments
-
-- IIT Madras BS Program
-- Flask & Vue.js communities
-- All contributors
+MIT License
 
 ---
 
-**Made with ❤️ by Aaryan (23F2003700)**
+## 👨‍💻 Author
+
+**Aaryan (23F2003700)**  
+IIT Madras BS in Data Science & Applications  
+Application Development I & II Project
